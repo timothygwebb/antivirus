@@ -3,7 +3,7 @@
 ## Overview
 The Antivirus Solution is a multi-project application designed to scan and remove malware, repair browser access, and manage ClamAV virus definitions. The solution contains two .NET projects and a Python agent layer:
 - **antivirus.Legacy**: Interactive antivirus application targeting .NET Framework 2.0 with full ClamAV integration, designed for maximum compatibility from Windows XP through Windows 11
-- **antivirus**: Modern .NET application that performs an automated scan flow: MBR check, ClamAV verification, path-based scanning, and automatic browser repair
+- **antivirus**: .NET Framework 2.0 (net20) application that performs an automated scan flow: MBR check, ClamAV verification, path-based scanning, and automatic browser repair
 - **Python agent layer** (`cli.py`, `agents/`, `core/`): Programmatic Python interface to ClamAV for use in automation and AI agent frameworks
 
 ## Features
@@ -18,7 +18,7 @@ The Antivirus Solution is a multi-project application designed to scan and remov
 - **Comprehensive Logging**: All operations logged to `antivirus.log` in the application directory
 - **No Admin Required**: Uses local portable ClamAV installation to avoid permission issues
 
-### antivirus (.NET, modern)
+### antivirus (.NET Framework 2.0)
 - **Automated Scan Flow**: On launch, checks MBR, verifies ClamAV installation and definitions, prompts for a scan path (defaults to the user's personal folder), runs the scan, and automatically launches browser repair on completion
 - **Legacy OS Redirect**: Automatically delegates to `antivirus.Legacy.exe` when running on Windows ME/9x
 - **Browser Repair Flag**: Accepts `--browser-repair` to run browser reinstallation only
@@ -134,7 +134,7 @@ antivirus.Legacy/
 └── antivirus.log                  # Application log file
 ```
 
-### antivirus Project (.NET, modern)
+### antivirus Project (.NET Framework 2.0)
 ```
 (repo root)
 ├── antivirus.csproj               # Project file
@@ -191,7 +191,7 @@ antivirus.Legacy.exe --scan-all
 antivirus.Legacy.exe --browser-repair
 ```
 
-### antivirus (modern) — Automated Scan Flow
+### antivirus — Automated Scan Flow
 Run without arguments to start the automated scan flow:
 ```cmd
 antivirus.exe
@@ -205,7 +205,7 @@ The application will:
 5. Run the ClamAV scan on the specified path
 6. Automatically launch browser repair on scan completion
 
-**Browser Repair Only (antivirus modern):**
+**Browser Repair Only (antivirus):**
 ```cmd
 antivirus.exe --browser-repair
 ```
@@ -242,8 +242,8 @@ On first run, select **Update Virus Definitions** (option 3) in the menu:
 
 **Important:** Always run option 3 (Update Virus Definitions) before your first scan!
 
-### antivirus (modern) — Automatic ClamAV Bootstrap
-The modern project verifies that ClamAV is available on startup. If ClamAV is missing, it will download and extract the portable ClamAV package automatically and then attempt to update the virus definitions. In other words, the modern application can bootstrap its own local ClamAV setup rather than requiring `antivirus.Legacy.exe` to be run first.
+### antivirus — Automatic ClamAV Bootstrap
+The antivirus project verifies that ClamAV is available on startup. If ClamAV is missing, it will download and extract the portable ClamAV package automatically and then attempt to update the virus definitions. In other words, the modern application can bootstrap its own local ClamAV setup rather than requiring `antivirus.Legacy.exe` to be run first.
 
 If automatic setup or definition updates fail, you can still use `antivirus.Legacy.exe` option 3 as a fallback (both projects share the same local ClamAV directory), or install ClamAV manually.
 
@@ -299,8 +299,8 @@ All configuration is automatic. The application creates:
 - Run option 3 to download virus signatures
 - Check that `./ClamAV/database/` contains .cvd files
 
-**"ClamAV is not fully configured" (antivirus modern)**
-- The modern project will attempt to download and extract ClamAV automatically if missing
+**"ClamAV is not fully configured" (antivirus)**
+- The antivirus project will attempt to download and extract ClamAV automatically if missing
 - If the automatic download fails, check your internet connection and that ~217MB of disk space is available
 - As a fallback, use `antivirus.Legacy.exe` option 3 to download ClamAV (both projects share the same ClamAV directory)
 
